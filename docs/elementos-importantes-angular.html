@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elementos importantes de Angular — Guía de referencia</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --text: #1a1d26;
+      --text-muted: #5c6370;
+      --accent: #dd0031;
+      --accent-soft: #fce8ed;
+      --border: #e2e6ed;
+      --code-bg: #f1f3f8;
+      --code-text: #c7254e;
+      --link: #b8002a;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+      --radius: 10px;
+      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "Cascadia Code", "Fira Code", "Consolas", monospace;
+      --sidebar-w: 280px;
+      --content-max: 820px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1117;
+        --surface: #181b24;
+        --text: #e8eaef;
+        --text-muted: #9aa3b2;
+        --accent: #ff4d6d;
+        --accent-soft: #2a1520;
+        --border: #2a2f3d;
+        --code-bg: #222733;
+        --code-text: #ff8fab;
+        --link: #ff6b8a;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 1.5rem;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, #dd0031 0%, #c3002f 50%, #8b0020 100%);
+      color: #fff;
+      padding: 2.5rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .site-header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .site-header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.25rem 0.75rem;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 2rem;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      flex: 0 0 var(--sidebar-w);
+      position: sticky;
+      top: 1.5rem;
+      align-self: flex-start;
+      max-height: calc(100vh - 3rem);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .toc h2 {
+      margin: 0 0 0.75rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .toc li { margin-bottom: 0.35rem; }
+
+    .toc a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .toc a:hover { color: var(--accent); }
+
+    /* Main content */
+    main {
+      flex: 1;
+      min-width: 0;
+      max-width: var(--content-max);
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    section h2 {
+      margin: 0 0 1rem;
+      font-size: 1.45rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.5rem;
+    }
+
+    section h3 {
+      margin: 1.5rem 0 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    p { margin: 0 0 1rem; }
+
+    a { color: var(--link); }
+
+    ul, ol {
+      margin: 0 0 1rem;
+      padding-left: 1.5rem;
+    }
+
+    li { margin-bottom: 0.35rem; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+    }
+
+    /* Code */
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre code {
+      background: none;
+      color: var(--text);
+      padding: 0;
+    }
+
+    /* Diagram */
+    .diagram {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 1rem 0;
+    }
+
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.95rem;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; padding: 1rem; }
+      .toc {
+        position: static;
+        max-height: none;
+        flex: none;
+      }
+      section { padding: 1.25rem 1.25rem; }
+    }
+
+    /* Print */
+    @media print {
+      .toc { display: none; }
+      section { break-inside: avoid; box-shadow: none; }
+      .site-header { background: #dd0031; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Elementos importantes de Angular</h1>
+    <p>Guía de referencia sobre los conceptos, piezas y flujos clave del framework</p>
+    <span class="badge">Angular 17+ / 21 · Standalone · Signals</span>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Tabla de contenidos">
+      <h2>Contenido</h2>
+      <ol>
+        <li><a href="#s1">¿Qué es Angular?</a></li>
+        <li><a href="#s2">Arquitectura general</a></li>
+        <li><a href="#s3">Proyecto y Angular CLI</a></li>
+        <li><a href="#s4">Componentes</a></li>
+        <li><a href="#s5">Plantillas (templates)</a></li>
+        <li><a href="#s6">Data binding</a></li>
+        <li><a href="#s7">Directivas</a></li>
+        <li><a href="#s8">Pipes</a></li>
+        <li><a href="#s9">Servicios y DI</a></li>
+        <li><a href="#s10">Signals</a></li>
+        <li><a href="#s11">RxJS</a></li>
+        <li><a href="#s12">Enrutamiento</a></li>
+        <li><a href="#s13">Formularios</a></li>
+        <li><a href="#s14">HTTP Client</a></li>
+        <li><a href="#s15">Change Detection</a></li>
+        <li><a href="#s16">Ciclo de vida</a></li>
+        <li><a href="#s17">Comunicación entre componentes</a></li>
+        <li><a href="#s18">Guards e interceptors</a></li>
+        <li><a href="#s19">Módulos vs Standalone</a></li>
+        <li><a href="#s20">Testing</a></li>
+        <li><a href="#s21">Build y despliegue</a></li>
+        <li><a href="#s22">Buenas prácticas</a></li>
+        <li><a href="#s23">Glosario</a></li>
+      </ol>
+    </nav>
+
+    <main>
+
+      <section id="s1">
+        <h2>1. ¿Qué es Angular?</h2>
+        <p><strong>Angular</strong> es un <strong>framework</strong> de Google para construir aplicaciones web <strong>SPA</strong> (Single Page Application) con <strong>TypeScript</strong>. No es solo una librería de UI: incluye router, formularios, HTTP, inyección de dependencias, compilador, CLI y herramientas de testing.</p>
+        <table>
+          <tr><th>Característica</th><th>Descripción</th></tr>
+          <tr><td>Lenguaje base</td><td>TypeScript (tipado estático)</td></tr>
+          <tr><td>Paradigma</td><td>Component-based, declarativo</td></tr>
+          <tr><td>Renderizado</td><td>Principalmente CSR; soporta SSR/SSG con Angular Universal</td></tr>
+          <tr><td>Reactividad</td><td>Zone.js + Change Detection; cada vez más <strong>Signals</strong></td></tr>
+          <tr><td>Empaquetado</td><td>Esbuild/Vite vía <code>@angular/build</code></td></tr>
+        </table>
+        <p><strong>Angular vs librerías:</strong> React y Vue son más flexibles; Angular impone una <strong>estructura y convenciones</strong> más cerradas, lo que facilita proyectos grandes en equipo.</p>
+      </section>
+
+      <section id="s2">
+        <h2>2. Arquitectura general</h2>
+        <div class="diagram">┌─────────────────────────────────────────────────────────┐
+│                    main.ts                              │
+│         bootstrapApplication(App, appConfig)            │
+└────────────────────────┬────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────┐
+│  App (componente raíz)                                  │
+│  ├── Template (HTML)                                    │
+│  ├── Styles (CSS/SCSS)                                  │
+│  ├── imports: [RouterOutlet, OtrosComponentes...]       │
+│  └── inject(): Servicios                                │
+└────────────────────────┬────────────────────────────────┘
+                         │
+        ┌────────────────┼────────────────┐
+        ▼                ▼                ▼
+   Componentes       Servicios         Router
+   (vista + lógica)  (lógica compartida) (navegación)
+        │                │                │
+        └────────────────┴────────────────┘
+                         │
+                    HTTP Client ──► API REST</div>
+        <p><strong>Piezas fundamentales:</strong></p>
+        <ul>
+          <li><strong>Componente:</strong> unidad de UI reutilizable (clase + template + estilos).</li>
+          <li><strong>Servicio:</strong> lógica de negocio, acceso a datos, estado compartido.</li>
+          <li><strong>Directiva:</strong> modifica el DOM o el comportamiento de elementos.</li>
+          <li><strong>Pipe:</strong> transforma datos en la plantilla.</li>
+          <li><strong>Injector:</strong> contenedor que resuelve dependencias (DI).</li>
+          <li><strong>Router:</strong> mapea URLs a componentes/vistas.</li>
+        </ul>
+      </section>
+
+      <section id="s3">
+        <h2>3. Proyecto y Angular CLI</h2>
+        <h3>Estructura típica</h3>
+        <pre><code>angular-incepcion/
+├── angular.json          # Configuración del workspace y build
+├── package.json
+├── tsconfig.json
+├── public/               # Assets estáticos
+└── src/
+    ├── index.html
+    ├── main.ts           # Bootstrap de la app
+    ├── styles.css
+    └── app/
+        ├── app.ts        # Componente raíz (standalone)
+        ├── app.config.ts # Providers globales
+        └── app.routes.ts # Rutas</code></pre>
+        <h3>Comandos CLI esenciales</h3>
+        <table>
+          <tr><th>Comando</th><th>Uso</th></tr>
+          <tr><td><code>ng serve</code> / <code>npm start</code></td><td>Servidor de desarrollo (puerto 4200)</td></tr>
+          <tr><td><code>ng build</code></td><td>Compila para producción en <code>dist/</code></td></tr>
+          <tr><td><code>ng generate component nombre</code></td><td>Crea un componente</td></tr>
+          <tr><td><code>ng generate service nombre</code></td><td>Crea un servicio</td></tr>
+          <tr><td><code>ng test</code></td><td>Ejecuta tests</td></tr>
+        </table>
+        <h3><code>app.config.ts</code></h3>
+        <pre><code>export const appConfig: ApplicationConfig = {
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes),
+    provideHttpClient(),
+  ],
+};</code></pre>
+        <p>Los <strong>providers</strong> registran servicios, interceptors, guards y configuraciones a nivel de aplicación.</p>
+      </section>
+
+      <section id="s4">
+        <h2>4. Componentes</h2>
+        <p>Un <strong>componente</strong> combina una clase TypeScript, un template HTML y estilos CSS/SCSS encapsulados.</p>
+        <pre><code>@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [RouterOutlet],
+  templateUrl: './app.html',
+  styleUrl: './app.css',
+})
+export class App {
+  protected readonly title = signal('Mi App');
+}</code></pre>
+        <h3>Selector</h3>
+        <ul>
+          <li><code>selector: 'app-user'</code> → <code>&lt;app-user&gt;&lt;/app-user&gt;</code></li>
+          <li><code>selector: '[appHighlight]'</code> → atributo en un elemento</li>
+          <li><code>selector: '.menu-item'</code> → clase CSS</li>
+        </ul>
+        <h3>Encapsulación de estilos</h3>
+        <table>
+          <tr><th>Opción</th><th>Comportamiento</th></tr>
+          <tr><td><code>Emulated</code> (default)</td><td>Atributos únicos; estilos no filtran fuera</td></tr>
+          <tr><td><code>ShadowDom</code></td><td>Shadow DOM nativo</td></tr>
+          <tr><td><code>None</code></td><td>Estilos globales</td></tr>
+        </table>
+      </section>
+
+      <section id="s5">
+        <h2>5. Plantillas (templates)</h2>
+        <h3>Control flow nativo (Angular 17+)</h3>
+        <p>Reemplaza <code>*ngIf</code>, <code>*ngFor</code>, <code>*ngSwitch</code>:</p>
+        <pre><code>@if (usuario()) {
+  &lt;p&gt;Hola, {{ usuario()!.nombre }}&lt;/p&gt;
+} @else {
+  &lt;p&gt;Invitado&lt;/p&gt;
+}
+
+@for (item of items(); track item.id) {
+  &lt;li&gt;{{ item.nombre }}&lt;/li&gt;
+} @empty {
+  &lt;li&gt;No hay elementos&lt;/li&gt;
+}</code></pre>
+        <p class="note">Siempre usar <code>track</code> con un identificador único (<code>item.id</code>) para rendimiento.</p>
+        <h3>Proyección de contenido</h3>
+        <pre><code>&lt;div class="card"&gt;
+  &lt;ng-content select="[card-header]"&gt;&lt;/ng-content&gt;
+  &lt;ng-content&gt;&lt;/ng-content&gt;
+&lt;/div&gt;</code></pre>
+      </section>
+
+      <section id="s6">
+        <h2>6. Data binding</h2>
+        <table>
+          <tr><th>Tipo</th><th>Sintaxis</th><th>Dirección</th><th>Ejemplo</th></tr>
+          <tr><td>Interpolación</td><td><code>{{ valor }}</code></td><td>Componente → Vista</td><td><code>{{ title() }}</code></td></tr>
+          <tr><td>Property binding</td><td><code>[prop]="expr"</code></td><td>Componente → Vista</td><td><code>[disabled]="!valido"</code></td></tr>
+          <tr><td>Event binding</td><td><code>(event)="handler()"</code></td><td>Vista → Componente</td><td><code>(click)="guardar()"</code></td></tr>
+          <tr><td>Two-way binding</td><td><code>[(ngModel)]="campo"</code></td><td>Bidireccional</td><td>Requiere FormsModule</td></tr>
+        </table>
+        <pre><code>&lt;img [src]="urlImagen" [alt]="descripcion" /&gt;
+&lt;button [class.activo]="isActive()"&gt;...&lt;/button&gt;
+&lt;button [style.color]="colorTexto"&gt;...&lt;/button&gt;</code></pre>
+      </section>
+
+      <section id="s7">
+        <h2>7. Directivas</h2>
+        <h3>Estructurales (legacy)</h3>
+        <table>
+          <tr><th>Directiva</th><th>Equivalente moderno</th></tr>
+          <tr><td><code>*ngIf</code></td><td><code>@if</code></td></tr>
+          <tr><td><code>*ngFor</code></td><td><code>@for</code></td></tr>
+          <tr><td><code>*ngSwitch</code></td><td><code>@switch</code></td></tr>
+        </table>
+        <h3>Directiva personalizada</h3>
+        <pre><code>@Directive({ selector: '[appHighlight]', standalone: true })
+export class HighlightDirective {
+  color = input('yellow');
+  private el = inject(ElementRef);
+
+  constructor() {
+    effect(() => {
+      this.el.nativeElement.style.backgroundColor = this.color();
+    });
+  }
+}</code></pre>
+      </section>
+
+      <section id="s8">
+        <h2>8. Pipes</h2>
+        <p>Transforman datos en la plantilla sin modificar el valor original.</p>
+        <table>
+          <tr><th>Pipe</th><th>Uso</th></tr>
+          <tr><td><code>date</code></td><td>Formatear fechas</td></tr>
+          <tr><td><code>currency</code></td><td>Moneda</td></tr>
+          <tr><td><code>async</code></td><td>Desuscribe Observables automáticamente</td></tr>
+          <tr><td><code>uppercase</code> / <code>lowercase</code></td><td>Transformar texto</td></tr>
+        </table>
+        <pre><code>&lt;p&gt;{{ fecha | date:'dd/MM/yyyy' }}&lt;/p&gt;
+&lt;p&gt;{{ precio | currency:'USD':'symbol':'1.2-2' }}&lt;/p&gt;
+&lt;p&gt;{{ usuario$ | async }}&lt;/p&gt;</code></pre>
+      </section>
+
+      <section id="s9">
+        <h2>9. Servicios e inyección de dependencias (DI)</h2>
+        <pre><code>@Injectable({ providedIn: 'root' })
+export class UserService {
+  private readonly users = signal&lt;User[]&gt;([]);
+  readonly total = computed(() =&gt; this.users().length);
+
+  addUser(user: User): void {
+    this.users.update(list =&gt; [...list, user]);
+  }
+}</code></pre>
+        <h3>Niveles de <code>providedIn</code></h3>
+        <table>
+          <tr><th>Valor</th><th>Alcance</th></tr>
+          <tr><td><code>'root'</code></td><td>Singleton en toda la app</td></tr>
+          <tr><td><code>'platform'</code></td><td>Compartido entre apps en la misma página</td></tr>
+          <tr><td>En <code>@Component({ providers })</code></td><td>Una instancia por componente</td></tr>
+        </table>
+        <h3><code>inject()</code> — forma moderna</h3>
+        <pre><code>private userService = inject(UserService);</code></pre>
+      </section>
+
+      <section id="s10">
+        <h2>10. Signals y reactividad moderna</h2>
+        <table>
+          <tr><th>API</th><th>Descripción</th></tr>
+          <tr><td><code>signal(valor)</code></td><td>Estado mutable con <code>.set()</code> / <code>.update()</code></td></tr>
+          <tr><td><code>computed(() =&gt; ...)</code></td><td>Valor derivado automático</td></tr>
+          <tr><td><code>effect(() =&gt; ...)</code></td><td>Efecto secundario al cambiar signals</td></tr>
+          <tr><td><code>input()</code> / <code>output()</code></td><td>Inputs y eventos como signals</td></tr>
+          <tr><td><code>model()</code></td><td>Two-way binding con signals</td></tr>
+        </table>
+        <pre><code>count = signal(0);
+double = computed(() =&gt; this.count() * 2);
+
+increment(): void {
+  this.count.update(n =&gt; n + 1);
+}</code></pre>
+      </section>
+
+      <section id="s11">
+        <h2>11. RxJS y programación reactiva</h2>
+        <table>
+          <tr><th>Concepto</th><th>Descripción</th></tr>
+          <tr><td><strong>Observable</strong></td><td>Stream de valores en el tiempo</td></tr>
+          <tr><td><strong>Subscription</strong></td><td>Conexión activa; debe desuscribirse</td></tr>
+          <tr><td><strong>Operator</strong></td><td>Transforma el stream (map, filter, switchMap)</td></tr>
+          <tr><td><strong>BehaviorSubject</strong></td><td>Subject con valor inicial</td></tr>
+        </table>
+        <h3>Operadores comunes</h3>
+        <table>
+          <tr><th>Operador</th><th>Uso típico</th></tr>
+          <tr><td><code>map</code></td><td>Transformar cada emisión</td></tr>
+          <tr><td><code>switchMap</code></td><td>Cancelar request anterior (búsquedas)</td></tr>
+          <tr><td><code>debounceTime</code></td><td>Esperar pausa (input de búsqueda)</td></tr>
+          <tr><td><code>takeUntilDestroyed()</code></td><td>Auto-unsubscribe en componentes</td></tr>
+        </table>
+        <pre><code>users = toSignal(this.userService.getUsers(), { initialValue: [] });</code></pre>
+      </section>
+
+      <section id="s12">
+        <h2>12. Enrutamiento (Router)</h2>
+        <pre><code>export const routes: Routes = [
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'home', component: HomeComponent },
+  { path: 'users/:id', component: UserDetailComponent },
+  {
+    path: 'admin',
+    loadComponent: () =&gt; import('./admin/admin.component')
+      .then(m =&gt; m.AdminComponent),
+    canActivate: [authGuard],
+  },
+  { path: '**', component: NotFoundComponent },
+];</code></pre>
+        <h3>Navegación</h3>
+        <pre><code>&lt;a routerLink="/home" routerLinkActive="activo"&gt;Inicio&lt;/a&gt;
+&lt;a [routerLink]="['/users', userId]"&gt;Ver usuario&lt;/a&gt;</code></pre>
+        <p><strong>Lazy loading</strong> carga código bajo demanda → bundles más pequeños.</p>
+      </section>
+
+      <section id="s13">
+        <h2>13. Formularios</h2>
+        <h3>Template-driven</h3>
+        <p>Más simple; lógica en el template. Usa <code>FormsModule</code> y <code>ngModel</code>.</p>
+        <h3>Reactive forms (recomendado)</h3>
+        <pre><code>form = this.fb.group({
+  email: ['', [Validators.required, Validators.email]],
+  password: ['', [Validators.required, Validators.minLength(8)]],
+});</code></pre>
+        <pre><code>&lt;form [formGroup]="form" (ngSubmit)="onSubmit()"&gt;
+  &lt;input formControlName="email" /&gt;
+&lt;/form&gt;</code></pre>
+        <p>Soporta <strong>FormArray</strong> para listas dinámicas y validadores sincrónicos/asincrónicos.</p>
+      </section>
+
+      <section id="s14">
+        <h2>14. HTTP Client</h2>
+        <pre><code>@Injectable({ providedIn: 'root' })
+export class ApiService {
+  private http = inject(HttpClient);
+
+  getUsers() {
+    return this.http.get&lt;User[]&gt;('/api/users');
+  }
+
+  createUser(user: User) {
+    return this.http.post&lt;User&gt;('/api/users', user);
+  }
+}</code></pre>
+        <h3>Interceptors</h3>
+        <pre><code>export const authInterceptor: HttpInterceptorFn = (req, next) =&gt; {
+  const token = localStorage.getItem('token');
+  if (token) {
+    req = req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
+  }
+  return next(req);
+};</code></pre>
+        <p>Casos típicos: tokens JWT, logging, errores globales, loading spinner.</p>
+      </section>
+
+      <section id="s15">
+        <h2>15. Change Detection</h2>
+        <table>
+          <tr><th>Estrategia</th><th>Comportamiento</th></tr>
+          <tr><td><strong>Default</strong></td><td>Revisa todo el árbol en cada evento async (Zone.js)</td></tr>
+          <tr><td><strong>OnPush</strong></td><td>Solo actualiza si cambian inputs, eventos, async pipe o signals</td></tr>
+        </table>
+        <p><strong>Zone.js</strong> parchea APIs async para disparar detección de cambios. Angular avanza hacia <strong>Zoneless</strong> (experimental) con signals.</p>
+      </section>
+
+      <section id="s16">
+        <h2>16. Ciclo de vida de un componente</h2>
+        <table>
+          <tr><th>Hook</th><th>Momento</th></tr>
+          <tr><td><code>constructor</code></td><td>Instanciación (inyectar DI)</td></tr>
+          <tr><td><code>ngOnChanges</code></td><td>Cuando cambian inputs</td></tr>
+          <tr><td><code>ngOnInit</code></td><td>Tras primera inicialización de inputs</td></tr>
+          <tr><td><code>ngAfterViewInit</code></td><td>Tras inicializar vista + hijos</td></tr>
+          <tr><td><code>ngOnDestroy</code></td><td>Antes de destruir el componente</td></tr>
+        </table>
+        <blockquote><strong>Regla práctica:</strong> usar <code>ngOnInit</code> para arranque; <code>ngOnDestroy</code> para cleanup. Con signals y <code>takeUntilDestroyed()</code>, menos suscripciones manuales.</blockquote>
+      </section>
+
+      <section id="s17">
+        <h2>17. Comunicación entre componentes</h2>
+        <table>
+          <tr><th>Mecanismo</th><th>Dirección</th><th>Uso</th></tr>
+          <tr><td><code>input()</code></td><td>Padre → Hijo</td><td>Pasar datos</td></tr>
+          <tr><td><code>output()</code></td><td>Hijo → Padre</td><td>Emitir eventos</td></tr>
+          <tr><td><code>model()</code></td><td>Bidireccional</td><td>Estado compartido</td></tr>
+          <tr><td>Servicio + signals</td><td>Cualquiera</td><td>Estado global o entre hermanos</td></tr>
+          <tr><td>Router + query params</td><td>Entre rutas</td><td>Estado vía URL</td></tr>
+        </table>
+      </section>
+
+      <section id="s18">
+        <h2>18. Guards, interceptors y resolvers</h2>
+        <h3>Route Guards</h3>
+        <table>
+          <tr><th>Guard</th><th>Función</th></tr>
+          <tr><td><code>canActivate</code></td><td>¿Puede acceder a la ruta?</td></tr>
+          <tr><td><code>canDeactivate</code></td><td>¿Puede salir? (formularios sin guardar)</td></tr>
+          <tr><td><code>canMatch</code></td><td>Lazy loading condicional</td></tr>
+        </table>
+        <pre><code>export const authGuard: CanActivateFn = () =&gt; {
+  const router = inject(Router);
+  return isLoggedIn || router.createUrlTree(['/login']);
+};</code></pre>
+        <h3>Resolvers</h3>
+        <p>Precargan datos <strong>antes</strong> de activar la ruta.</p>
+      </section>
+
+      <section id="s19">
+        <h2>19. Módulos vs Standalone</h2>
+        <p><strong>NgModule</strong> (legacy): agrupaba componentes, directivas y pipes. Requería importar módulos enteros.</p>
+        <p><strong>Standalone</strong> (estándar desde Angular 17+): cada componente declara sus propias dependencias. Menos boilerplate, mejor tree-shaking. Los nuevos proyectos CLI ya no generan NgModules por defecto.</p>
+        <pre><code>@Component({
+  standalone: true,
+  imports: [CommonModule, RouterLink, UserCardComponent],
+  ...
+})</code></pre>
+      </section>
+
+      <section id="s20">
+        <h2>20. Testing</h2>
+        <pre><code>describe('App', () =&gt; {
+  beforeEach(async () =&gt; {
+    await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
+  });
+
+  it('should create', () =&gt; {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+});</code></pre>
+        <table>
+          <tr><th>Herramienta</th><th>Uso</th></tr>
+          <tr><td><code>TestBed</code></td><td>Configura módulo de testing</td></tr>
+          <tr><td><code>ComponentFixture</code></td><td>Instancia del componente en DOM de prueba</td></tr>
+          <tr><td><code>HttpTestingController</code></td><td>Mock de peticiones HTTP</td></tr>
+        </table>
+        <p>E2E con Playwright o Cypress.</p>
+      </section>
+
+      <section id="s21">
+        <h2>21. Build, entornos y despliegue</h2>
+        <table>
+          <tr><th>Comando</th><th>Resultado</th></tr>
+          <tr><td><code>ng build</code></td><td>Producción optimizada</td></tr>
+          <tr><td><code>ng build --configuration development</code></td><td>Con source maps, sin minificar</td></tr>
+        </table>
+        <p><strong>Optimizaciones:</strong> tree-shaking, AOT compilation, lazy loading, hashing de archivos.</p>
+        <p>El contenido de <code>dist/</code> se sirve como sitio estático (Nginx, Firebase, Vercel, Netlify).</p>
+      </section>
+
+      <section id="s22">
+        <h2>22. Buenas prácticas</h2>
+        <ol>
+          <li>Preferir <strong>standalone components</strong> y <code>inject()</code>.</li>
+          <li>Usar <strong>signals</strong> para estado local; servicios con signals para estado compartido.</li>
+          <li><strong>OnPush</strong> en componentes que no necesitan detección default.</li>
+          <li><strong>Reactive forms</strong> para formularios complejos.</li>
+          <li><strong>Lazy loading</strong> de rutas/features grandes.</li>
+          <li>Evitar lógica pesada en templates — usar computed signals.</li>
+          <li>Desuscribir Observables o usar <code>async</code> pipe / <code>toSignal()</code>.</li>
+          <li><strong>Interceptors</strong> para auth y errores HTTP centralizados.</li>
+          <li><strong>Track</strong> en <code>@for</code> siempre con identificador único.</li>
+          <li><strong>Smart vs Presentational components</strong> (container vs dumb).</li>
+          <li>Tipado estricto con TypeScript (<code>strict: true</code>).</li>
+          <li>No mutar arrays/objetos en signals — usar copias inmutables.</li>
+        </ol>
+      </section>
+
+      <section id="s23">
+        <h2>23. Glosario rápido</h2>
+        <table>
+          <tr><th>Término</th><th>Significado</th></tr>
+          <tr><td>SPA</td><td>Single Page Application</td></tr>
+          <tr><td>DI</td><td>Dependency Injection</td></tr>
+          <tr><td>AOT</td><td>Ahead-of-Time compilation</td></tr>
+          <tr><td>Standalone</td><td>Componente autónomo sin NgModule</td></tr>
+          <tr><td>Signal</td><td>Primitivo reactivo de Angular</td></tr>
+          <tr><td>Observable</td><td>Stream reactivo de RxJS</td></tr>
+          <tr><td>Guard</td><td>Protección de rutas</td></tr>
+          <tr><td>Lazy loading</td><td>Carga diferida de código</td></tr>
+          <tr><td>Tree-shaking</td><td>Eliminación de código muerto en build</td></tr>
+        </table>
+
+        <h3>Flujo de una petición típica</h3>
+        <div class="diagram">Usuario hace clic
+      │
+      ▼
+Componente (event binding)
+      │
+      ▼
+Servicio (lógica de negocio)
+      │
+      ▼
+HttpClient (+ Interceptor auth)
+      │
+      ▼
+API REST → Observable → signal / template
+      │
+      ▼
+Change Detection actualiza la vista</div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    Documento generado para el proyecto <strong>angular-incepcion</strong> — UNETI Trayecto III, Programación.
+  </footer>
+
+</body>
+</html>

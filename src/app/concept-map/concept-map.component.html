@@ -1,0 +1,97 @@
+<section class="map-page">
+  <div class="page-header">
+    <span class="badge">{{ badge() }}</span>
+    <h2>{{ title() }}</h2>
+    @if (subtitle()) {
+      <p class="subtitle">{{ subtitle() }}</p>
+    }
+  </div>
+
+  <div class="svg-wrap">
+    <svg
+      class="concept-svg"
+      [attr.viewBox]="'0 0 ' + data().width + ' ' + data().height"
+      preserveAspectRatio="xMidYMid meet"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <marker
+          [attr.id]="markerId()"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+        </marker>
+      </defs>
+
+      <g class="links">
+        @for (path of linkPaths(); track path.link.from + path.link.to) {
+          <path
+            [attr.d]="path.d"
+            class="link-path"
+            fill="none"
+            [attr.marker-end]="'url(#' + markerId() + ')'"
+          />
+        }
+      </g>
+
+      <g class="link-labels">
+        @for (path of linkPaths(); track path.link.from + path.link.to + '-label') {
+          <g [attr.transform]="'translate(' + path.midX + ', ' + path.midY + ')'">
+            <rect
+              [attr.x]="-labelWidth(path.link.label) / 2"
+              y="-2.2"
+              [attr.width]="labelWidth(path.link.label)"
+              height="4.4"
+              rx="2.2"
+              class="link-label-bg"
+            />
+            <text x="0" y="0.6" text-anchor="middle" class="link-label-text">
+              {{ path.link.label }}
+            </text>
+          </g>
+        }
+      </g>
+
+      <g class="nodes">
+        @for (item of positionedList(); track item.node.id) {
+          <g
+            [attr.transform]="'translate(' + item.cx + ', ' + item.cy + ')'"
+            [class]="nodeClass(item.node.tone)"
+          >
+            <rect
+              [attr.x]="-item.w / 2"
+              [attr.y]="-item.h / 2"
+              [attr.width]="item.w"
+              [attr.height]="item.h"
+              [attr.rx]="item.node.tone === 'root' ? item.h / 2 : 3"
+              [attr.ry]="item.node.tone === 'root' ? item.h / 2 : 3"
+              class="node-shape"
+            />
+            @for (line of nodeLines(item.node.label); track $index) {
+              <text
+                x="0"
+                [attr.y]="
+                  -(nodeLines(item.node.label).length * lineHeight(item.node.tone)) / 2 +
+                  lineHeight(item.node.tone) * ($index + 0.75)
+                "
+                text-anchor="middle"
+                class="node-text"
+              >
+                {{ line }}
+              </text>
+            }
+          </g>
+        }
+      </g>
+    </svg>
+  </div>
+
+  <div class="page-foot">
+    <span>Mapa Conceptual · Angular · UNETI La Victoria</span>
+  </div>
+</section>

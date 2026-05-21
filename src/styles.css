@@ -1,0 +1,65 @@
+:root {
+  --bg-0: #0b1020;
+  --text-0: #0f172a;
+  --text-muted: #64748b;
+  --angular-500: #dd0031;
+  --angular-700: #a80025;
+  --angular-100: #fce8ed;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--text-0);
+  background:
+    radial-gradient(ellipse at top left, rgba(221, 0, 49, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(195, 0, 47, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body,
+  app-root {
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  .toolbar,
+  .print-hint {
+    display: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

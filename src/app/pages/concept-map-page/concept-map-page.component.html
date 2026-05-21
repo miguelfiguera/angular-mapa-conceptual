@@ -1,0 +1,27 @@
+<header class="toolbar no-print">
+  <div class="toolbar-brand">
+    <span class="dot dot-angular"></span>
+    <span>Mapa Conceptual — Elementos de Angular</span>
+  </div>
+  <button class="btn-print" type="button" (click)="print()">
+    <span aria-hidden="true">⎙</span>
+    <span>Imprimir / Guardar PDF</span>
+  </button>
+</header>
+
+<p class="print-hint no-print">
+  Al imprimir, elige <strong>Destino: Guardar como PDF</strong>, tamaño <strong>A4</strong> y orientación
+  <strong>Vertical</strong>. Activa <strong>Gráficos de fondo</strong> para conservar los colores del mapa.
+</p>
+
+<main class="maps-container">
+  @for (map of maps; track map.id) {
+    <app-concept-map
+      [mapId]="map.id"
+      [data]="map.data"
+      [title]="map.title"
+      [subtitle]="map.subtitle"
+      [badge]="map.badge"
+    />
+  }
+</main>

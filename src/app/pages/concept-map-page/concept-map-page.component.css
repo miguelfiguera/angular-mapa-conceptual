@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.toolbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-0);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-angular {
+  background: var(--angular-500);
+  box-shadow: 0 0 0 3px rgba(221, 0, 49, 0.2);
+}
+
+.btn-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--angular-500);
+  color: white;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-print:hover {
+  background: var(--angular-700);
+}
+
+.maps-container {
+  padding-bottom: 48px;
+}
+
+.print-hint {
+  max-width: 210mm;
+  margin: 0 auto 16px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 8px;
+}
+
+.print-hint strong {
+  color: var(--text-0);
+}
+
+@media print {
+  :host {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .no-print,
+  .toolbar,
+  .print-hint {
+    display: none !important;
+  }
+
+  .maps-container {
+    padding: 0;
+    margin: 0;
+  }
+}
